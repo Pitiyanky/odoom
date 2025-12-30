@@ -1,0 +1,9 @@
+<odoo>
+    <record id="action_doom_game" model="ir.actions.client">
+        <field name="name">DOOM 2</field>
+        <field name="tag">odoom.play</field>
+    </record>
+
+    <menuitem id="menu_doom_root" name="Doom 2" sequence="10" web_icon="odoom,static/description/icon.png"/>
+    <menuitem id="menu_doom_play" name="Jugar Ahora" parent="menu_doom_root" action="action_doom_game"/>
+</odoo>

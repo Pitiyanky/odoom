@@ -1,0 +1,102 @@
+<odoo>
+    <template id="doom_standalone_page">
+        &lt;!DOCTYPE html&gt;
+        <html>
+            <head>
+                <title>Odoom Runner</title>
+                <script src="/odoom/static/lib/js-dos/js-dos.js"></script>
+                <style>
+                    body, html { 
+                        margin: 0; padding: 0; width: 100%; height: 100%; 
+                        background: #000; overflow: hidden;
+                    }
+                    
+                    #jsdos { 
+                        width: 100vw; 
+                        height: 100vh; 
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        background: #000;
+                    }
+
+                    /* 1. ELIMINAR EL "PRESS TO START" Y CUALQUIER OTRA CAPA INTERNA */
+                    .emulator-click-to-start-overlay,
+                    .emulator-click-to-start-text,
+                    .emulator-click-to-start-icon,
+                    .jsdos-sidebar, 
+                    .jsdos-widgets, 
+                    .jsdos-controls, 
+                    .jsdos-overlay,
+                    .jsdos-pizazz {
+                        display: none !important;
+                        visibility: hidden !important;
+                        pointer-events: none !important;
+                        opacity: 0 !important;
+                    }
+
+                    /* 2. FORZAR EL RESET DEL CONTENEDOR INYECTADO */
+                    #jsdos > div {
+                        width: 100% !important;
+                        height: 100% !important;
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        position: absolute !important;
+                        top: 0 !important;
+                        left: 0 !important;
+                        display: flex !important;
+                        justify-content: center !important;
+                        align-items: center !important;
+                    }
+
+                    /* 3. CENTRADO PERFECTO DEL CANVAS */
+                    canvas { 
+                        max-width: 100%; 
+                        max-height: 100%; 
+                        object-fit: contain; 
+                        image-rendering: pixelated;
+                        position: relative !important;
+                        margin: 0 auto !important;
+                        display: block !important;
+                    }
+
+                    #overlay {
+                        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+                        background: #000; z-index: 9999;
+                        display: flex; flex-direction: column; justify-content: center; align-items: center;
+                        cursor: pointer; color: white;
+                    }
+                </style>
+            </head>
+            <body>
+                <div id="overlay">
+                    <h1 style="color: #f00; font-size: 3em; margin: 0; font-family: sans-serif;">ODOOM</h1>
+                    <p style="font-family: monospace;">[ CLICK PARA EJECUTAR ]</p>
+                </div>
+                
+                <div id="jsdos"></div>
+
+                <script>
+                    const overlay = document.getElementById("overlay");
+                    const jsdos = document.getElementById("jsdos");
+                    
+                    emulators.pathPrefix = "/odoom/static/lib/js-dos/";
+
+                    overlay.addEventListener("click", () => {
+                        overlay.style.display = "none";
+                        
+                        // 'style: "none"' evita que JS-DOS cargue su propia hoja de estilos
+                        Dos(jsdos, { 
+                            style: "none", 
+                            pauseOnBlur: false,
+                        })
+                        .run("/odoom/static/roms/bundle.jsdos")
+                        .then((ci) => {
+                            ci.focus();
+                        });
+                    });
+                </script>
+            </body>
+        </html>
+    </template>
+</odoo>
